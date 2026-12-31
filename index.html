@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>WB-3D: Whistler Blackcomb in 3D</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="WB-3D"><meta name="theme-color" content="#2b1d12">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="view" role="application" aria-label="3D map of the mountain. Drag to turn, scroll to zoom, right-drag to move." tabindex="0"></div>
+<div id="labels" aria-hidden="true"></div>
+<section id="side" aria-label="Runs and lifts">
+ <div id="head"><h1>WB-3D</h1><p id="sub">Whistler Blackcomb</p>
+ <div id="mode" class="seg" role="group" aria-label="Trails to show"><button data-m="down" aria-pressed="true">Ski</button><button data-m="bike" aria-pressed="false">Bike</button><button data-m="both" aria-pressed="false">Both</button></div>
+ <input id="q" type="search" placeholder="Find a run or lift" aria-label="Find a run or lift" autocomplete="off"><button id="toggle" aria-label="Close list">×</button><div id="filters"></div></div>
+ <div id="list"></div>
+ <details id="about"><summary>Sources and accuracy</summary><div>
+ <p>Topo sheet: Natural Resources Canada, Toporama. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>
+ <p>Runs, lifts, bike trails and buildings: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL.</p>
+ <p>Ski run names and ratings follow the <a href="https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx">resort's terrain list</a> as of 31 December 2026; check it for what is open today. About 38 of its 303 entries have no mapped line and are missing here, mostly children's carpets, terrain park features and short connectors.</p>
+ <p>Runs marked closed for 2026–27 are in the area shut after the March 2026 rockslide near Whistler Peak. The markings come from OpenStreetMap and news reports and may not cover every closed route.</p>
+ <p>Bike park names, ratings and zones follow the Whistler Mountain Bike Park map for summer 2026. Rod, Shaolin Chipmonk, Dark Matter and French Connection have no mapped line. Trails outside the bike park are off by default; turn on Unlisted to see them.</p>
+ <p>Terrain: Terrain Tiles on AWS (Mapzen). Lengths, drops and grades are calculated from the mapped centre line. Glaciers change, so heights there can be well out. Trees and cleared runs in the winter view are illustrative.</p>
+ <p>Your location stays on your phone unless you press Share my spot. That puts your spot, the time and the name you type into a link, which this site never receives. GPS can be off by a run or more, especially in trees. <span id="offl"></span></p>
+ <p>Unofficial. Don't use it for navigation or to judge closures or avalanche terrain; follow resort signs and patrol closures. Not affiliated with Whistler Blackcomb or Vail Resorts.</p></div></details>
+</section>
+<div id="tools">
+ <div class="box seg" role="group" aria-label="Map style"><button id="mTopo" aria-pressed="true">Topo map</button><button id="mWin" aria-pressed="false">Winter</button></div>
+ <div class="box"><button id="bLab" aria-pressed="true">Names</button></div>
+ <label class="box" for="ex">Relief <input id="ex" type="range" min="1" max="2.5" step="0.1" value="1.2"><output id="exo" for="ex">1.2×</output></label>
+ <div class="box seg"><button class="sq" id="zi" aria-label="Zoom in">+</button><button class="sq" id="zo" aria-label="Zoom out">−</button></div>
+ <div class="box"><button id="rose" aria-label="Compass. Reset the view"><svg width="28" height="28" viewBox="-14 -14 28 28"><path d="M0-13 5 0H-5Z" fill="#c8321f"/><path d="M0 13 5 0H-5Z" fill="#b9a992"/></svg></button></div>
+</div>
+<div id="gps"><div id="gpsr" class="box"><button id="loc" aria-pressed="false">Where am I</button><span id="where" role="status"></span></div><button id="share" class="box" hidden>Share my spot</button>
+<div id="pal" class="box" hidden><button id="palGo" aria-label="Show your friend on the map"><b id="palN"></b><span id="palT"></span></button><button id="palX">Clear</button></div></div>
+<dialog id="ask" aria-labelledby="askH"><h2 id="askH">Share your spot</h2><p>Your friend sees where you are right now. The dot won't follow you, so send a new link if you move.</p>
+<label for="who">Your name</label><input id="who" maxlength="24" autocomplete="given-name" enterkeyhint="send"><input id="link" readonly hidden aria-label="Link to copy"><p id="shareT" role="status"></p>
+<p class="fine">Anyone with the link can see this spot, your name and the time.</p><div><button id="askX">Close</button><button id="send">Share link</button></div></dialog>
+<div id="card" class="box" aria-live="polite"></div>
+<div id="dock"><button id="find" aria-expanded="false" aria-controls="side"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5.5 5.5"/></svg><span id="findT">Runs and lifts</span></button><button id="opt" aria-label="Map options" aria-expanded="false" aria-controls="tools"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg></button></div><div id="tip"></div>
+<div id="wait"><b>WB-3D</b><span id="msg">Loading the topo sheet…</span><small>Unofficial. Map data © OpenStreetMap contributors and Natural Resources Canada</small></div>
+<div id="saved" role="status"></div>
+<script src="offline.js"></script>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="map/heights.js"></script><script src="map/runs.js"></script><script src="map/bike.js"></script><script src="map/topo.js"></script>
+<script src="app.js"></script>
+</body></html>
