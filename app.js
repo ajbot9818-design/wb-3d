@@ -131,7 +131,7 @@ const go=(p,t,ms=1100)=>{fly=null;ctl.enabled=true;if(still)ms=0;tween={p0:cam.p
 let mode='down';const inMode=it=>mode==='both'||(it.bike?mode==='bike':mode==='down'||!!it.forBike);
 const span=ok=>{const b=[1e9,-1e9,1e9,-1e9];for(const it of items)if(ok(it))for(const p of it.main){b[0]=Math.min(b[0],p[0]);b[1]=Math.max(b[1],p[0]);b[2]=Math.min(b[2],p[1]);b[3]=Math.max(b[3],p[1])}return b},bDown=span(i=>i.official),bBike=span(i=>i.bike&&!i.raw);
 // the resort faces the valley to the north-west, so the opening view looks south-east from above the village
-const home=()=>{const tall=innerWidth<innerHeight*.8,b=mode==='bike'?bBike:bDown,x=(b[0]+b[1])/2,z=(b[2]+b[3])/2,az=mode==='bike'?-.35:-.62,k=Math.max(b[1]-b[0],b[3]-b[2])*(tall?mode==='bike'?1.6:2.15:1);return[V(x+Math.sin(az)*k,hAt(x,z)*ex+k*.72,z-Math.cos(az)*k),V(x,hAt(x,z)*ex,z)]};
+const home=()=>{const tall=innerWidth<innerHeight*.8,b=mode==='bike'?bBike:bDown,x=(b[0]+b[1])/2,z=(b[2]+b[3])/2,az=mode==='bike'?-.35:-.62,k=Math.max(b[1]-b[0],b[3]-b[2])*(tall?2.15:1);return[V(x+Math.sin(az)*k,hAt(x,z)*ex+k*.72,z-Math.cos(az)*k),V(x,hAt(x,z)*ex,z)]};
 {const[p,t]=home();cam.position.copy(p);ctl.target.copy(t)}
 ctl.addEventListener('start',()=>{tween=null});ctl.addEventListener('change',()=>dirty=true);
 const zoom=f=>{const t=ctl.target;go(cam.position.clone().sub(t).multiplyScalar(f).add(t),t.clone(),300)};
